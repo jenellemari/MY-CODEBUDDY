@@ -1,0 +1,150 @@
+:root {
+  --bg: #000;
+  --panel: #0d0d0d;
+  --field: #141414;
+  --border: #242424;
+  --text: #f2f2f2;
+  --muted: #8a8a8a;
+  --py-yellow: #FFD43B;   /* Python logo yellow */
+  --py-yellow-hover: #ffe066;
+  --py-blue: #306998;     /* Python logo blue, used for links */
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; }
+
+.auth-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+
+/* Left showcase container */
+.auth-media {
+  position: relative;
+  margin: 24px;
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 35%, #162a52 0%, #091326 100%);
+  border: 1px solid rgba(255, 212, 59, 0.25);
+  box-shadow: 0 0 36px rgba(255, 212, 59, 0.1), inset 0 0 40px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#auth-showcase-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.showcase-overlay {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.showcase-bar-track {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.showcase-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--py-yellow);
+  border-radius: 999px;
+}
+
+.showcase-voice-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 212, 59, 0.45);
+  background: rgba(9, 19, 38, 0.85);
+  color: var(--py-yellow);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.15s, background 0.15s;
+}
+.showcase-voice-btn:hover {
+  background: rgba(255, 212, 59, 0.18);
+  transform: scale(1.04);
+}
+
+.auth-panel { display: flex; align-items: center; justify-content: center; padding: 24px; }
+
+.auth-form { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 14px; }
+.auth-form h1 { text-align: center; font-size: 1.8rem; margin: 0 0 10px; }
+
+/* Yellowish side glow shadow on input fields */
+.field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--field);
+  border: 1px solid rgba(255, 212, 59, 0.35);
+  border-radius: 12px;
+  padding: 0 14px;
+  box-shadow: -4px 0 14px rgba(255, 212, 59, 0.22), 4px 0 14px rgba(255, 212, 59, 0.10);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field:focus-within {
+  border-color: var(--py-yellow);
+  box-shadow: -5px 0 20px rgba(255, 212, 59, 0.48), 5px 0 18px rgba(255, 212, 59, 0.26);
+}
+.field .icon { color: var(--py-yellow); font-size: .95rem; opacity: 0.85; }
+.field input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  padding: 15px 0;
+  font-size: .95rem;
+}
+
+/* Prevent browser autofill from turning the input box white */
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus,
+.field input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--field) inset !important;
+  box-shadow: 0 0 0 1000px var(--field) inset !important;
+  -webkit-text-fill-color: var(--text) !important;
+  caret-color: var(--text);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.btn {
+  display: block; width: 100%; text-align: center; text-decoration: none;
+  padding: 14px; border-radius: 12px; font-size: .95rem; font-weight: 600;
+  cursor: pointer; border: 1px solid transparent; transition: .15s;
+}
+.btn-primary { background: var(--py-yellow); color: #1a1a1a; }
+.btn-primary:hover { background: var(--py-yellow-hover); transform: translateY(-1px); }
+.btn-secondary { background: transparent; color: var(--text); border-color: var(--border); }
+.btn-secondary:hover { border-color: var(--py-yellow); }
+
+.switch { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 8px; }
+.switch a { color: var(--py-yellow); text-decoration: none; }
+
+.alert { padding: 12px 14px; border-radius: 10px; font-size: .88rem; }
+.alert-error   { background: #2a1212; border: 1px solid #5c1f1f; color: #ff9b9b; }
+.alert-success { background: #12261a; border: 1px solid #1f5c36; color: #9bffbf; }
+
+@media (max-width: 800px) {
+  .auth-layout { grid-template-columns: 1fr; }
+  .auth-media { min-height: 280px; margin: 16px 16px 0; }
+}
